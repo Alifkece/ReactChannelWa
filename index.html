@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WA Channel Reaction Tool</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+:root{
+--bg:#000;--text:#fff;--muted:#aaa;
+--primary:#ff0000;--secondary:#AD4AE7;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+
+body{
+background:
+radial-gradient(circle at 20% 20%,rgba(255,255,255,.1),transparent 30%),
+radial-gradient(circle at 80% 10%,rgba(255,255,255,.08),transparent 25%),
+radial-gradient(circle at 50% 90%,rgba(255,255,255,.05),transparent 30%),
+var(--bg);
+color:var(--text);
+min-height:100vh;
+padding:20px;
+}
+
+.container{max-width:1100px;margin:auto}
+
+/* PROFILE */
+.profile-wrapper{
+width:150px;height:150px;border-radius:50%;
+margin:0 auto 25px;padding:5px;
+background:linear-gradient(135deg,var(--primary),var(--secondary));
+box-shadow:0 0 25px rgba(173,74,231,.5);
+animation:glow 4s infinite alternate
+}
+.profile-wrapper video{
+width:100%;height:100%;
+border-radius:50%;
+object-fit:cover
+}
+@keyframes glow{
+0%{box-shadow:0 0 15px var(--primary)}
+100%{box-shadow:0 0 30px var(--secondary)}
+}
+
+/* HEADER */
+.header{text-align:center;margin-bottom:30px}
+.title{
+font-family:'Orbitron',sans-serif;
+font-size:36px;font-weight:800
+}
+.subtitle{color:var(--muted)}
+
+/* SECTION */
+.section{
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(15px);
+border:1px solid rgba(255,255,255,.15);
+border-radius:18px;
+padding:28px;
+margin-bottom:30px;
+position:relative
+}
+.section::before{
+content:'';
+position:absolute;
+top:0;left:0;right:0;height:3px;
+background:linear-gradient(90deg,var(--primary),var(--secondary))
+}
+
+.section-title{
+font-family:'Orbitron',sans-serif;
+font-size:22px;
+margin-bottom:20px;
+display:flex;
+align-items:center;
+gap:10px
+}
+
+.input{
+width:100%;
+padding:12px;
+background:rgba(255,255,255,.08);
+border:1px solid rgba(255,255,255,.2);
+border-radius:12px;
+color:#fff;
+margin-bottom:10px
+}
+
+.hint{font-size:13px;color:#888;margin-bottom:15px}
+
+/* EMOJI */
+.emoji-box{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+margin-bottom:15px
+}
+.emoji-box button{
+font-size:22px;
+padding:10px 14px;
+border-radius:12px;
+border:1px solid rgba(255,255,255,.2);
+background:rgba(255,255,255,.08);
+color:#fff;
+cursor:pointer
+}
+.emoji-box button.active{
+background:linear-gradient(135deg,var(--primary),var(--secondary));
+border:none
+}
+
+/* BUTTON */
+.btn{
+width:100%;
+padding:14px;
+background:linear-gradient(135deg,var(--primary),var(--secondary));
+border:none;
+border-radius:12px;
+color:#fff;
+font-weight:bold;
+cursor:pointer
+}
+.btn:disabled{opacity:.6}
+
+.loading{text-align:center;margin-top:15px;color:var(--secondary);display:none}
+.result{text-align:center;margin-top:15px}
+
+/* INFO */
+.info ul{margin-left:20px}
+.info li{margin-bottom:8px}
+
+.note{
+margin-top:15px;
+background:rgba(173,74,231,.1);
+border-left:4px solid #fff900;
+padding:15px;border-radius:8px
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<!-- PROFILE -->
+<div class="profile-wrapper">
+<video src="https://raw.githubusercontent.com/NdikzDatabase/Database/main/Database/1766564306132-26ot7n.mp4" autoplay loop muted playsinline></video>
+</div>
+
+<!-- HEADER -->
+<div class="header">
+<h1 class="title">Tool React Channel Wa</h1>
+<p class="subtitle">Powered By Aliftzycrt 🍓</p>
+</div>
+
+<!-- FORM -->
+<div class="section">
+<h2 class="section-title"><i class="fas fa-link"></i> Link Pesan</h2>
+<input type="text" id="link" class="input" placeholder="https://whatsapp.com/channel/...">
+<div class="hint">Tempel link pesan dari saluran WhatsApp</div>
+
+<h2 class="section-title"><i class="fas fa-face-smile"></i> Reaction</h2>
+<div class="emoji-box">
+<button>👍</button>
+<button>❤️</button>
+<button>😂</button>
+<button>😮</button>
+<button>😢</button>
+<button>🔥</button>
+</div>
+
+<button class="btn" onclick="sendReaction()">
+<i class="fas fa-paper-plane"></i> Kirim Reaction
+</button>
+
+<div class="loading" id="loading">
+<i class="fas fa-spinner fa-spin"></i> Mengirim reaction...
+</div>
+<div class="result" id="result"></div>
+</div>
+
+<!-- CARA PEMAKAIAN -->
+<div class="section info">
+<h2 class="section-title">
+<i class="fas fa-info-circle"></i> Cara Menggunakan
+</h2>
+
+<ul>
+<li>Buka saluran WhatsApp yang dituju</li>
+<li>Salin link pesan dari saluran tersebut</li>
+<li>Tempel link ke kolom <b>Link Pesan</b></li>
+<li>Pilih emoji reaction</li>
+<li>Klik <b>Kirim Reaction</b></li>
+<li>Tunggu cooldown sebelum kirim ulang</li>
+</ul>
+
+<div class="note">
+<i class="fas fa-shield-alt"></i>
+<b>Catatan:</b> Tool ini memiliki sistem anti-spam untuk menjaga keamanan akun & API.
+</div>
+</div>
+
+</div>
+
+<script>
+const APIKEY="5f6dbd63d41c40e7f46d5d415499bfe6be5f8fe5e096811fa49a819677f07c49";
+const COOLDOWN=30;
+const STORE="wa_react_cd";
+
+let selectedEmoji="";
+const btn=document.querySelector(".btn");
+const loading=document.getElementById("loading");
+const result=document.getElementById("result");
+
+document.querySelectorAll(".emoji-box button").forEach(b=>{
+b.onclick=()=>{
+document.querySelectorAll(".emoji-box button").forEach(x=>x.classList.remove("active"));
+b.classList.add("active");
+selectedEmoji=b.textContent;
+};
+});
+
+function remaining(){
+const last=localStorage.getItem(STORE);
+if(!last) return 0;
+const diff=Math.floor((Date.now()-last)/1000);
+return Math.max(0,COOLDOWN-diff);
+}
+
+function updateBtn(){
+const r=remaining();
+if(r>0){
+btn.disabled=true;
+btn.innerHTML=`⏳ Tunggu ${r}s`;
+setTimeout(updateBtn,1000);
+}else{
+btn.disabled=false;
+btn.innerHTML=`<i class="fas fa-paper-plane"></i> Kirim Reaction`;
+}
+}
+updateBtn();
+
+function sendReaction(){
+const link=document.getElementById("link").value;
+if(!link||!selectedEmoji){
+alert("Link & reaction wajib diisi");
+return;
+}
+if(remaining()>0){
+result.innerHTML="⚠️ Masih cooldown";
+return;
+}
+
+loading.style.display="block";
+result.innerHTML="";
+
+fetch(`https://react.whyux-xec.my.id/api/rch?link=${encodeURIComponent(link)}&reaction=${encodeURIComponent(selectedEmoji)}&apikey=${APIKEY}`)
+.then(r=>r.json())
+.then(d=>{
+if(d.status){
+result.innerHTML="✅ Reaction terkirim";
+localStorage.setItem(STORE,Date.now());
+updateBtn();
+}else{
+result.innerHTML="❌ Gagal kirim reaction";
+}
+})
+.catch(()=>result.innerHTML="❌ Error server")
+.finally(()=>loading.style.display="none");
+}
+</script>
+
+</body>
+</html>
